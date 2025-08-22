@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>⚠️ System Alert</title>
+  <style>
+    body { font-family: Arial; margin:0; background:#0b0f14; color:#e6e6e6; }
+    .bar { background:#ff4545; color:#fff; padding:12px; font-weight:700; text-align:center; }
+    .card { max-width:600px; margin:40px auto; background:#121820; border-radius:10px; padding:20px; }
+    .mono { font-family: monospace; }
+    .btn { background:#00d084; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:700; }
+    .log { height:220px; overflow:auto; background:#0a0f14; border-radius:5px; padding:10px; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <!-- Top red bar -->
+  <div class="bar">⚠️ Security Scan Required</div>
+
+  <div class="card">
+    <h2>System Security Console</h2>
+    <p class="mono">/usr/bin/scan —version 4.2.1</p>
+
+    <!-- Button jo scan start karega -->
+    <button class="btn" onclick="startScan()">Start Scan</button>
+
+    <!-- Scan ka output yahan show hoga -->
+    <div class="log mono" id="log"></div>
+
+    <p style="opacity:.6">Note: Ye sirf prank hai, koi data collect nahi hota 😅</p>
+  </div>
+
+  <script>
+    // Fake scan ke steps list
+    const lines = [
+      "Loading modules…",
+      "Checking cookies…",
+      "Scanning ports 1–65535…",
+      "Decrypting memes…",
+      "Validating checksum…",
+      "No threats found. You’re safe 😄"
+    ];
+
+    // Delay function
+    function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+    // Jab button press hoga
+    async function startScan(){
+      const log = document.getElementById('log');
+      log.textContent = ""; // clear karega pehle
+      for (let i=0; i<lines.length; i++){
+        log.textContent += "> " + lines[i] + "\n";   // ek ek line print
+        log.scrollTop = log.scrollHeight;           // auto scroll
+        await sleep(600);                           // 0.6 sec delay
+      }
+      alert("✅ System Safe: ye sirf prank tha 😜");
+    }
+  </script>
+</body>
+</html>
